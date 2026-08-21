@@ -1,3 +1,4 @@
+import { analyzeResponses } from "./analyze.js";
 import { buildPlan, participantProjection } from "./plan.js";
 
 export function escapeHtml(value) {
@@ -144,5 +145,41 @@ export function buildArtifacts(input) {
       servings: servingCount,
       design: plan.design,
     })],
+  ]);
+}
+
+function renderResultsHtml(result) {
+  if (result.type === "triangle") {
+    return htmlDocument(`${result.title} — results`, `<h1>${escapeHtml(result.title)}</h1>
+<p class="muted">Triangle-test summary</p>
+<table><tbody>
+  <tr><th>Responses</th><td>${result.responses}</td></tr>
+  <tr><th>Correct</th><td>${result.correct}</td></tr>
+  <tr><th>Incorrect</th><td>${result.incorrect}</td></tr>
+  <tr><th>Accuracy</th><td>${(result.accuracy * 100).toFixed(1)}%</td></tr>
+  <tr><th>Exact upper-tail probability</th><td>${result.pValue.toPrecision(6)}</td></tr>
+</tbody></table>
+<p><strong>${result.signalAtFivePercent ? "Signal at the 5% threshold." : "No signal at the 5% threshold."}</strong></p>
+<p class="muted">The probability uses a one-third random-choice baseline. It does not establish effect size, practical importance, similarity, or professional compliance.</p>`);
+  }
+
+  const sampleRows = result.samples.map((sample) => `<tr>
+    <td>${escapeHtml(sample.label)}</td>
+    <td>${escapeHtml(sample.sampleId)}</td>
+    <td>${sample.averageRank.toFixed(2)}</td>
+    <td>${sample.rankTotal}</td>
+    <td>${sample.firstPlaceVotes}</td>
+  </tr>`).join("\n");
+  return htmlDocument(`${result.title} — results`, `<h1>${escapeHtml(result.title)}</h1>
+<p class="muted">Ranked-sample summary; lower average rank is better.</p>
+<table><thead><tr><th>Sample</th><th>ID</th><th>Average rank</th><th>Rank total</th><th>First-place votes</th></tr></thead><tbody>${sampleRows}</tbody></table>
+<p class="muted">Review the position breakdown in results.json before interpreting close scores.</p>`);
+}
+
+export function buildAnalysisArtifacts(plan, csvText) {
+  const result = analyzeResponses(plan, csvText);
+  return new Map([
+    ["results.json", renderJson(result)],
+    ["results.html", renderResultsHtml(result)],
   ]);
 }
