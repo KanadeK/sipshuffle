@@ -67,7 +67,9 @@ the command is rerun against the same explicit output directory.
 ```
 
 Only files below `host/` may contain sample IDs or labels. Participant files
-contain panelist IDs, blind codes, instructions, and response fields only.
+contain panelist IDs, blind codes, participant-facing title/instructions, and
+response fields only. Hosts must keep the title and prompt neutral rather than
+placing sample truth in those intentionally visible fields.
 HTML is self-contained and printable; no remote scripts, fonts, or tracking.
 
 ## Analysis output contract
@@ -88,7 +90,7 @@ responses must contain each assigned code exactly once.
 2. Triangle sequence counts differ by at most one.
 3. Complete Williams blocks pass position and first-order carryover checks.
 4. Blind codes are unique across a study and never start with zero.
-5. Participant artifacts contain none of the sample IDs or labels.
+5. Participant projections introduce none of the sample IDs or labels.
 6. Example studies build and analyze from the packaged CLI.
 7. Unit, integration, security-boundary, and package smoke tests pass in CI.
 8. A public GitHub release contains the installable tarball and checksum.

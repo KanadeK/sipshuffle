@@ -16,8 +16,11 @@
     "LICENSE"
   ],
   "scripts": {
+    "acceptance": "node scripts/acceptance.js",
+    "check": "node bin/sipshuffle.js check examples/triangle-coffee.json && node bin/sipshuffle.js check examples/rank-water.json",
+    "package:smoke": "node scripts/package-smoke.js",
     "test": "node --test",
-    "verify": "npm test"
+    "verify": "npm run check && npm test && npm run acceptance && npm run package:smoke"
   },
   "engines": {
     "node": ">=22"
