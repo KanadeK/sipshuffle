@@ -35,7 +35,7 @@ function htmlDocument(title, body) {
     h1, h2 { line-height: 1.1; }
     table { width: 100%; border-collapse: collapse; background: #fff; }
     th, td { padding: 8px 10px; border: 1px solid #c9bca9; text-align: left; }
-    .codes { display: flex; gap: 12px; margin: 20px 0; }
+    .codes { display: flex; flex-wrap: wrap; gap: 12px; margin: 20px 0; }
     .code { min-width: 64px; padding: 14px; border: 2px solid #5b3a29; border-radius: 8px; text-align: center; font: 700 24px/1 monospace; background: #fff; }
     .ballot { padding: 24px; margin: 0 0 24px; border: 1px solid #c9bca9; background: #fff; break-after: page; }
     .write-line { height: 32px; border-bottom: 1px solid #5b3a29; }

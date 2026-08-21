@@ -79,6 +79,7 @@ test("rank response templates request a complete ordered code list", () => {
     artifacts.get("participants/ballots.html"),
     /Write every code from best to worst/,
   );
+  assert.match(artifacts.get("participants/ballots.html"), /flex-wrap: wrap/);
 });
 
 test("analysis artifacts include machine-readable and escaped printable results", () => {
