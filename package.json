@@ -1,0 +1,42 @@
+{
+  "name": "sipshuffle",
+  "version": "0.1.0",
+  "description": "Build reproducible, printable blind tasting studies from one JSON file.",
+  "type": "module",
+  "bin": {
+    "sipshuffle": "bin/sipshuffle.js"
+  },
+  "exports": "./src/index.js",
+  "files": [
+    "bin/",
+    "src/",
+    "examples/",
+    "README.md",
+    "README.zh-CN.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test",
+    "verify": "npm test"
+  },
+  "engines": {
+    "node": ">=22"
+  },
+  "keywords": [
+    "blind-tasting",
+    "sensory-analysis",
+    "triangle-test",
+    "experimental-design",
+    "coffee"
+  ],
+  "license": "MIT",
+  "author": "KanadeK",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/KanadeK/sipshuffle.git"
+  },
+  "bugs": {
+    "url": "https://github.com/KanadeK/sipshuffle/issues"
+  },
+  "homepage": "https://github.com/KanadeK/sipshuffle#readme"
+}
