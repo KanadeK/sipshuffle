@@ -1,0 +1,17 @@
+{
+  "title": "Did the roast change?",
+  "type": "triangle",
+  "seed": "coffee-roast-2026-08",
+  "panelists": 12,
+  "samples": [
+    {
+      "id": "current-roast",
+      "label": "Current production roast"
+    },
+    {
+      "id": "candidate-roast",
+      "label": "Candidate lower-energy roast"
+    }
+  ],
+  "prompt": "Smell and taste left to right. Which coded cup is different from the other two?"
+}

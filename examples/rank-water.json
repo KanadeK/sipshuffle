@@ -1,0 +1,21 @@
+{
+  "title": "Sparkling water refreshment ranking",
+  "type": "rank",
+  "seed": "sparkling-water-2026-08",
+  "panelists": 8,
+  "samples": [
+    {
+      "id": "still",
+      "label": "Still water"
+    },
+    {
+      "id": "light",
+      "label": "Light carbonation"
+    },
+    {
+      "id": "bold",
+      "label": "Bold carbonation"
+    }
+  ],
+  "prompt": "Taste left to right, then rank the coded samples from most to least refreshing."
+}
