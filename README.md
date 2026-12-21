@@ -1,7 +1,7 @@
 # SipShuffle
 
 [![CI](https://github.com/KanadeK/sipshuffle/actions/workflows/ci.yml/badge.svg)](https://github.com/KanadeK/sipshuffle/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-c97b44.svg)](LICENSE)
+[![License: MITNC-1.0](https://img.shields.io/badge/License-MITNC--1.0-red.svg)](LICENSE)
 [![Node.js 22+](https://img.shields.io/badge/Node.js-22%2B-315c3a.svg)](https://nodejs.org/)
 
 **Turn one JSON file into a reproducible, printable blind tasting — then analyze the returned CSV locally.**
